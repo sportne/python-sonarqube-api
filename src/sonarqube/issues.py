@@ -1,3 +1,6 @@
+from ._params import web_params
+
+
 class SonarQubeIssues:
     def __init__(self, client):
         self.client = client
@@ -16,13 +19,13 @@ class SonarQubeIssues:
         """
         return self.search_issues(issues=issue_key)
 
-    def assign_issue(self, issue_key, assignee):
+    def assign_issue(self, issue_key, assignee=None):
         """
         Assign an issue to a user.
         :param issue_key: The key of the issue to assign.
         :param assignee: The login of the user to assign the issue to.
         """
-        params = {"issue": issue_key, "assignee": assignee}
+        params = web_params(issue=issue_key, assignee=assignee)
         return self.client._post("api/issues/assign", params=params)
 
     def add_comment_to_issue(self, issue_key, text):
@@ -75,22 +78,23 @@ class SonarQubeIssues:
         params = {"comment": comment_key, "text": text}
         return self.client._post("api/issues/edit_comment", params=params)
 
-    def set_issue_severity(self, issue_key, severity):
+    def set_issue_severity(self, issue_key, severity=None, *, impact=None):
         """
         Set the severity of an issue.
         :param issue_key: The key of the issue.
         :param severity: The new severity.
+        :param impact: Impact severity override. Choose either impact or severity.
         """
-        params = {"issue": issue_key, "severity": severity}
+        params = web_params(issue=issue_key, severity=severity, impact=impact)
         return self.client._post("api/issues/set_severity", params=params)
 
-    def set_issue_tags(self, issue_key, tags):
+    def set_issue_tags(self, issue_key, tags=None):
         """
         Set the tags of an issue.
         :param issue_key: The key of the issue.
         :param tags: The new tags.
         """
-        params = {"issue": issue_key, "tags": tags}
+        params = web_params(issue=issue_key, tags=tags)
         return self.client._post("api/issues/set_tags", params=params)
 
     def get_tags(self, **kwargs):

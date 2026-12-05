@@ -1,44 +1,13 @@
-import os
-from sonarqube import SonarQube
+from _client import connect, required
 
-# --- Configuration ---
-# Make sure to configure this to an existing project key
-PROJECT_KEY = "my-project-key"
-
-# Get SonarQube credentials from environment variables
-SONAR_HOST = os.getenv("SONAR_HOST", "http://localhost:9000")
-SONAR_TOKEN = os.getenv("SONAR_TOKEN")
-
-# Instantiate the SonarQube client
-if SONAR_TOKEN:
-    sonarqube = SonarQube(host=SONAR_HOST, token=SONAR_TOKEN)
-else:
-    print(
-        "SONAR_TOKEN environment variable not set. Please set it to your SonarQube API token."
+with connect() as sonar:
+    response = sonar.quality_gates.get_project_quality_gate_status(
+        projectKey=required("SONAR_PROJECT_KEY")
     )
-    exit(1)
-
-# Get the quality gate status for the project
-try:
-    response = sonarqube.quality_gates.get_project_qualitygate_status(projectKey=PROJECT_KEY)
-    qg_status = response.json()
-    project_status = qg_status["projectStatus"]
-
-    print(
-        f"Quality Gate status for project '{PROJECT_KEY}': {project_status['status']}"
-    )
-    print("--- Conditions ---")
-
-    if not project_status["conditions"]:
-        print("No conditions found for this quality gate.")
-    else:
-        for condition in project_status["conditions"]:
-            print(
-                f"  - Metric: {condition['metricKey']}, "
-                f"Status: {condition['status']}, "
-                f"Value: {condition.get('actualValue', 'N/A')}"
-            )
-    print("------------------")
-
-except Exception as e:
-    print(f"Error getting quality gate status for project '{PROJECT_KEY}': {e}")
+    response.raise_for_status()
+    gate = response.json()["projectStatus"]
+    print(f"Quality gate status: {gate['status']}")
+    for condition in gate["conditions"]:
+        print(
+            f"{condition['metricKey']}  {condition['status']}  {condition.get('actualValue', 'unavailable')}"
+        )

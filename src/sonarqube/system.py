@@ -26,11 +26,14 @@ class SonarQubeSystem:
         """
         return self.client._get("api/system/upgrades")
 
-    def get_system_logs(self):
+    def get_system_logs(self, *, name=None):
         """
         Get system logs.
+        :param name: Name of the logs to get.
         """
-        return self.client._get("api/system/logs")
+        if name is None:
+            return self.client._get("api/system/logs")
+        return self.client._get("api/system/logs", params={"name": name})
 
     def get_system_info(self):
         """

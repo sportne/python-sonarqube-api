@@ -1,3 +1,6 @@
+from ._params import web_params
+
+
 class SonarQubeCe:
     def __init__(self, client):
         self.client = client
@@ -9,12 +12,13 @@ class SonarQubeCe:
         """
         return self.client._get("api/ce/activity", params=kwargs)
 
-    def get_ce_activity_status(self, componentId=None):
+    def get_ce_activity_status(self, componentId=None, *, component=None):
         """
         Returns CE activity related metrics.
         :param componentId: Component ID
+        :param component: Project key.
         """
-        params = {}
+        params = web_params(component=component)
         if componentId:
             params["componentId"] = componentId
         return self.client._get("api/ce/activity_status", params=params)
@@ -97,12 +101,13 @@ class SonarQubeCe:
         """
         return self.client._post("api/ce/submit", params=kwargs)
 
-    def get_ce_task(self, id):
+    def get_ce_task(self, id, *, additional_fields=None):
         """
         Give Compute Engine task details.
         :param id: Task ID
+        :param additional_fields: Comma-separated fields to include in the task response.
         """
-        params = {"id": id}
+        params = web_params(id=id, additionalFields=additional_fields)
         return self.client._get("api/ce/task", params=params)
 
     def get_ce_task_types(self):

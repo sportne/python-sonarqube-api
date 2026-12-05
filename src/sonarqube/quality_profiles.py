@@ -1,9 +1,20 @@
+from ._params import web_params
+
+
 class SonarQubeQualityProfiles:
     def __init__(self, client):
         self.client = client
 
     def activate_rule_in_quality_profile(
-        self, key, rule, reset=None, severity=None, params=None
+        self,
+        key,
+        rule,
+        reset=None,
+        severity=None,
+        params=None,
+        *,
+        impacts=None,
+        prioritized_rule=None,
     ):
         """
         Activate a rule on a Quality Profile.
@@ -12,8 +23,12 @@ class SonarQubeQualityProfiles:
         :param reset: Reset the severity and parameters of the rule
         :param severity: Severity
         :param params: Parameters
+        :param impacts: Impact severity overrides for the activated rule.
+        :param prioritized_rule: Mark this rule as prioritized.
         """
-        request_params = {"key": key, "rule": rule}
+        request_params = web_params(
+            key=key, rule=rule, impacts=impacts, prioritizedRule=prioritized_rule
+        )
         if reset is not None and reset != "":
             request_params["reset"] = reset
         if severity:

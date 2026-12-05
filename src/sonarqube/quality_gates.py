@@ -1,3 +1,6 @@
+from ._params import web_params
+
+
 class SonarQubeQualityGates:
     def __init__(self, client):
         self.client = client
@@ -94,7 +97,7 @@ class SonarQubeQualityGates:
         return self.client._post("api/qualitygates/create", params=params)
 
     def create_quality_gate_condition(
-        self, gateName, metric, op, error, organization=None
+        self, gateName, metric, op=None, error=None, organization=None
     ):
         """
         Add a new condition to a quality gate.
@@ -104,7 +107,9 @@ class SonarQubeQualityGates:
         :param error: Error threshold
         :param organization: Organization key
         """
-        params = {"gateName": gateName, "metric": metric, "op": op, "error": error}
+        if error is None:
+            raise TypeError("error threshold is required")
+        params = web_params(gateName=gateName, metric=metric, op=op, error=error)
         if organization:
             params["organization"] = organization
         return self.client._post("api/qualitygates/create_condition", params=params)
@@ -436,7 +441,9 @@ class SonarQubeQualityGates:
             params["organization"] = organization
         return self.client._get("api/qualitygates/show", params=params)
 
-    def update_quality_gate_condition(self, id, metric, op, error, organization=None):
+    def update_quality_gate_condition(
+        self, id, metric, op=None, error=None, organization=None
+    ):
         """
         Update a condition attached to a quality gate.
         :param id: Condition ID
@@ -445,7 +452,9 @@ class SonarQubeQualityGates:
         :param error: Error threshold
         :param organization: Organization key
         """
-        params = {"id": id, "metric": metric, "op": op, "error": error}
+        if error is None:
+            raise TypeError("error threshold is required")
+        params = web_params(id=id, metric=metric, op=op, error=error)
         if organization:
             params["organization"] = organization
         return self.client._post("api/qualitygates/update_condition", params=params)

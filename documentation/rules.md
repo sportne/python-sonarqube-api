@@ -15,7 +15,7 @@ Get data required for rendering the page 'Coding Rules'.
 Create a custom rule. Requires 'Administer Quality Profiles' permission.
 
 **Parameters**
-- `key` (required): Rule key.
+- `customKey` and `templateKey` identify the new rule and its template. In Python, use `custom_key=` and `template_key=`.
 - `name` (required): Rule name.
 - `markdownDescription` (required): Rule description.
 - `...` (other rule parameters)

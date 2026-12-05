@@ -217,3 +217,51 @@ def test_discovery_preserves_parameter_metadata_and_encodes_paths_and_bodies():
             )
             with pytest.raises(ValueError):
                 patch_op.call(json={})
+
+
+def test_optional_v1_fields_use_the_documented_wire_names():
+    with (
+        SonarQube("https://server.example") as client,
+        patch.object(client.session, "get") as get,
+        patch.object(client.session, "post") as post,
+    ):
+        client.projects.create_project(
+            "demo", "Demo", main_branch="trunk", visibility="private"
+        )
+        assert post.call_args.kwargs["data"] == {
+            "project": "demo",
+            "name": "Demo",
+            "mainBranch": "trunk",
+            "visibility": "private",
+        }
+        client.alm_integrations.search_bitbucketserver_repos(
+            "devops", start=0, page_size=25
+        )
+        assert get.call_args.kwargs["params"] == {
+            "almSetting": "devops",
+            "start": 0,
+            "pageSize": 25,
+        }
+        client.permissions.apply_permission_template_to_project(
+            template_id="template-id", project_id="project-id"
+        )
+        assert post.call_args.kwargs["data"] == {
+            "templateId": "template-id",
+            "projectId": "project-id",
+        }
+        client.project_links.create_project_link(
+            name="Docs", url="https://docs.example", project_key="demo"
+        )
+        assert post.call_args.kwargs["data"] == {
+            "name": "Docs",
+            "url": "https://docs.example",
+            "projectKey": "demo",
+        }
+        client.quality_profiles.activate_rule_in_quality_profile(
+            "profile", "rule", prioritized_rule=False
+        )
+        assert post.call_args.kwargs["data"] == {
+            "key": "profile",
+            "rule": "rule",
+            "prioritizedRule": "false",
+        }

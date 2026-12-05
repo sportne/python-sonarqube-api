@@ -9,7 +9,7 @@ The compatibility workflow compares named Python wrappers with the server's V1 a
 | 26.11.0.134175 | 191 / 191 | 40 / 40 | 368 |
 | 26.12.0.136340 | 191 / 191 | 41 / 41 | 376 |
 
-Use `sonar.discover(include_internal=True)` for callable entries across both catalogs. The compatibility suite compares those entries with every advertised method and path. Separate live tests exercise authentication, token issuance and revocation, DevOps setting changes, project creation and search, pagination, quality-gate lookup and V2 user search. Individual operations still require the corresponding server feature, permissions and valid inputs.
+Use `sonar.discover(include_internal=True)` for callable entries across both catalogs. The compatibility suite compares those entries with every advertised method and path. Separate live tests exercise authentication, token issuance and revocation, DevOps setting changes, project creation with branch and visibility settings, project links by key, pagination, quality-gate lookup and V2 user creation, search and deactivation. The scanner-backed suite analyzes a Python project, creates a custom rule from an HTML template, and executes all nine examples. Individual operations still require the corresponding server feature, permissions and valid inputs.
 
 ## Commercial editions
 

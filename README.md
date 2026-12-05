@@ -36,6 +36,12 @@ with SonarQube(os.environ["SONAR_HOST_URL"], token=os.environ["SONAR_TOKEN"], ti
 
 Use `params=` for query strings, `data=` for V1 form fields, and `json=` for V2 JSON bodies. Discover your installation's operations with `web_services.list_web_services(include_internals=True)` and `web_services.openapi()`. For a callable catalog, use `operations = sonar.discover(include_internal=True)` inside the client context. Keys are pairs such as `("GET", "api/issues/search")`. Each entry exposes the server's original `.definition` and a `.call()` method. For example, `operations["GET", "api/issues/search"].call(params={"ps": 1})` requests one issue. Pass `path_params={"id": value}` for a path containing `{id}`. Discovery reads metadata on demand, so it also picks up installed plugins and edition-specific endpoints.
 
+Run the read-only examples from the repository root, for example
+`python examples/06_quality_gates.py`. The project examples also use
+`SONAR_PROJECT_KEY`. Set `SONAR_FILE_KEY` to include a file in the measures
+example, or `SONAR_PROJECT_QUERY` to filter project names. The user-management
+example needs permission to list users.
+
 ## Features
 
 A comprehensive checklist of all implemented features can be found in [FEATURES.md](FEATURES.md).

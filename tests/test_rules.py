@@ -20,13 +20,15 @@ class TestSonarQubeRules(unittest.TestCase):
                 custom_key="my-rule",
                 name="My Rule",
                 markdown_description="My rule description",
+                template_key="html:example",
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/rules/create",
                 data={
-                    "custom_key": "my-rule",
+                    "customKey": "my-rule",
                     "name": "My Rule",
-                    "markdown_description": "My rule description",
+                    "markdownDescription": "My rule description",
+                    "templateKey": "html:example",
                 },
             )
 
