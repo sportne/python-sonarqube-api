@@ -40,7 +40,7 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/create",
-            params={"project": "my-project", "name": "My Project"},
+            data={"project": "my-project", "name": "My Project"},
         )
 
     @patch("src.sonarqube.client.requests.Session")
@@ -58,7 +58,7 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/delete",
-            params={"project": "my-project"},
+            data={"project": "my-project"},
         )
 
     @patch("src.sonarqube.client.requests.Session")
@@ -76,7 +76,7 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/bulk_delete",
-            params={"projects": "my-project-1,my-project-2"},
+            data={"projects": "my-project-1,my-project-2"},
         )
 
     @patch("src.sonarqube.client.requests.Session")
@@ -209,7 +209,7 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/set_contains_ai_code",
-            params={"project": "my-project", "contains_ai_code": True},
+            data={"project": "my-project", "contains_ai_code": "true"},
         )
 
     @patch("src.sonarqube.client.requests.Session")
@@ -227,7 +227,7 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/update_default_visibility",
-            params={"visibility": "public"},
+            data={"visibility": "public"},
         )
 
     @patch("src.sonarqube.client.requests.Session")
@@ -247,7 +247,7 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/update_key",
-            params={"from": "my-project", "to": "new-project-key"},
+            data={"from": "my-project", "to": "new-project-key"},
         )
 
     @patch("src.sonarqube.client.requests.Session")
@@ -267,5 +267,5 @@ class TestProjects(unittest.TestCase):
 
         mock_session.post.assert_called_once_with(
             "http://localhost:9000/api/projects/update_visibility",
-            params={"project": "my-project", "visibility": "public"},
+            data={"project": "my-project", "visibility": "public"},
         )

@@ -20,7 +20,7 @@ class TestSonarQubeWebServices(unittest.TestCase):
             self.sonar.web_services.list_web_services(include_internals=False)
             mock_get.assert_called_with(
                 "http://localhost:9000/api/webservices/list",
-                params={"include_internals": False},
+                params={"include_internals": "false"},
             )
 
     def test_get_web_service_response_example(self):

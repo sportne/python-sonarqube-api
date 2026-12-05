@@ -2,6 +2,8 @@
 
 # Hotspots
 
+Community Build deprecated hotspots in 2026.4. For new integrations, search issues by security impact. When reading historical hotspots, use `sonar.hotspots.search_hotspots(project="project-key")`. Community Build 2026.6 and later expect the `project` field.
+
 ### `POST api/hotspots/add_comment`
 *internal since 8.1*
 
@@ -87,7 +89,7 @@ This endpoint fetches and returns all (unless filtered by optional params) the h
 Search for Security Hotspots. Requires the 'Browse' permission on the specified project(s). For applications, it also requires 'Browse' permission on its child projects. When issue indexing is in progress returns 503 service unavailable HTTP code.
 
 **Parameters**
-- `projectKey` (required): Project key.
+- `project` selects the project by key.
 - `p` (optional): 1-based page number. Default: 1
 - `ps` (optional): Page size. Must be greater than 0 and less or equal than 500. Default: 100
 

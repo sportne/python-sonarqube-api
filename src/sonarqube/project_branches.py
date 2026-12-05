@@ -50,7 +50,7 @@ class SonarQubeProjectBranches:
         :param branch: Branch name
         :param is_protected: Boolean indicating if the branch should be protected
         """
-        params = {"project": project, "branch": branch, "isProtected": is_protected}
+        params = {"project": project, "branch": branch, "value": is_protected}
         return self.client._post(
             "api/project_branches/set_automatic_deletion_protection", params=params
         )

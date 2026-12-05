@@ -16,7 +16,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/hotspots/add_comment",
-                params={"hotspot": "my-hotspot", "text": "my comment"},
+                data={"hotspot": "my-hotspot", "text": "my comment"},
             )
 
     def test_assign_hotspot(self):
@@ -24,7 +24,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             self.sonar.hotspots.assign_hotspot(hotspot="my-hotspot", assignee="my-user")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/hotspots/assign",
-                params={"hotspot": "my-hotspot", "assignee": "my-user"},
+                data={"hotspot": "my-hotspot", "assignee": "my-user"},
             )
 
     def test_change_hotspot_status(self):
@@ -37,7 +37,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/hotspots/change_status",
-                params={
+                data={
                     "hotspot": "my-hotspot",
                     "status": "REVIEWED",
                     "resolution": "FIXED",
@@ -50,7 +50,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             self.sonar.hotspots.delete_hotspot_comment(comment="my-comment-key")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/hotspots/delete_comment",
-                params={"comment": "my-comment-key"},
+                data={"comment": "my-comment-key"},
             )
 
     def test_edit_hotspot_comment(self):
@@ -60,7 +60,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/hotspots/edit_comment",
-                params={"comment": "my-comment-key", "text": "new comment"},
+                data={"comment": "my-comment-key", "text": "new comment"},
             )
 
     def test_list_hotspots(self):
@@ -68,7 +68,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             self.sonar.hotspots.list_hotspots(projectKey="my-project", p=1, ps=10)
             mock_get.assert_called_with(
                 "http://localhost:9000/api/hotspots/list",
-                params={"projectKey": "my-project", "p": 1, "ps": 10},
+                params={"project": "my-project", "p": 1, "ps": 10},
             )
 
     def test_pull_hotspots(self):
@@ -86,7 +86,7 @@ class TestSonarQubeHotspots(unittest.TestCase):
             )
             mock_get.assert_called_with(
                 "http://localhost:9000/api/hotspots/search",
-                params={"projectKey": "my-project", "status": "TO_REVIEW"},
+                params={"project": "my-project", "status": "TO_REVIEW"},
             )
 
     def test_show_hotspot(self):

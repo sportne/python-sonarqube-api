@@ -34,6 +34,7 @@ class TestSonarQubeUsersV2(unittest.TestCase):
             mock_patch.assert_called_with(
                 "api/v2/users-management/users/my-user-id",
                 json={"name": "new-name"},
+                headers={"Content-Type": "application/merge-patch+json"},
             )
 
     def test_deactivate_user(self):

@@ -11,8 +11,12 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['26.11.0.134175', '26.12.0.136340']
     env:
-      SONARQUBE_IMAGE: sonarqube:26.10.0.133078-community
+      SONARQUBE_IMAGE: sonarqube:${{ matrix.version }}-community
     steps:
       - uses: actions/checkout@v6.0.2
       - uses: actions/setup-python@v6
@@ -32,17 +36,34 @@ jobs:
           done
           docker compose logs
           exit 1
-      - name: Exercise authentication against the server
-        run: python -m pytest tests/integration/test_smoke.py --run-integration --no-cov
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install SonarScanner CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.5.0.16571.zip
+          echo '4d0e8b2631974c90427a4085dd6ca8be7e3587de2055a69a96d020941e3a629e  scanner.zip' | sha256sum --check
+          unzip -q scanner.zip
+          echo "SONARQUBE_TEST_SCANNER=$PWD/sonar-scanner-8.5.0.16571/bin/sonar-scanner" >> "$GITHUB_ENV"
+      - name: Run the scanner-backed integration suite
+        env:
+          SONARQUBE_TEST_HOST: http://localhost:9000
+        run: python -m pytest tests/integration --run-integration --no-cov
       - name: Record endpoint coverage for review
         run: |
           curl -fsS -u admin:admin 'http://localhost:9000/api/webservices/list?include_internals=true' > webservices.json
-          python scripts/audit_api_coverage.py --metadata-file webservices.json --fail-on-public-missing > api-coverage.md
+          curl -fsS -u admin:admin 'http://localhost:9000/api/v2/api-docs' > openapi.json
+          python scripts/audit_api_coverage.py --metadata-file webservices.json --openapi-file openapi.json --fail-on-public-missing > api-coverage.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: api-coverage
-          path: api-coverage.md
+          name: api-coverage-${{ matrix.version }}
+          path: |
+            api-coverage.md
+            webservices.json
+            openapi.json
       - name: Stop the disposable server
         if: always()
         run: docker compose down --volumes

@@ -459,3 +459,25 @@ that endpoint.
 - [x] Get all JREs metadata (`api/v2/analysis/jres`)
 - [x] Get JRE metadata/download (`api/v2/analysis/jres/{id}`)
 - [x] Get scanner engine version (`api/v2/analysis/version`)
+
+### Community Build 26.11 V2 additions
+
+- [x] `dop_translation_v2.create_or_update_bound_project` (PUT `api/v2/dop-translation/bound-projects`)
+- [x] `marketplace_v2.bill_azure_account` (POST `api/v2/marketplace/azure/billing`)
+- [x] `onboarding_v2.get_onboarding_statistics` (GET `api/v2/onboarding/statistics`)
+- [x] `onboarding_v2.get_onboarding_projects` (GET `api/v2/onboarding/projects`)
+- [x] `onboarding_v2.get_onboarding_overview` (GET `api/v2/onboarding/overview`)
+- [x] `history_v2.get_project_measures` (GET `api/v2/history/project-measures`)
+- [x] `history_v2.get_project_issue_resolution` (GET `api/v2/history/project-issue-resolution`)
+- [x] `history_v2.get_project_issue_counts` (GET `api/v2/history/project-issue-counts`)
+- [x] `history_v2.get_measures_history` (GET `api/v2/history/measures-history`)
+- [x] `history_v2.get_issue_resolution_history` (GET `api/v2/history/issue-resolution-history`)
+- [x] `history_v2.get_issue_density_history` (GET `api/v2/history/issue-density-history`)
+- [x] `history_v2.get_issue_count_history` (GET `api/v2/history/issue-count-history`)
+- [x] `dashboards_v2.list_built_in_dashboards` (GET `api/v2/dashboards/built-ins`)
+- [x] `dashboards_v2.get_built_in_dashboard` (GET `api/v2/dashboards/built-ins/{key}`)
+- [x] `components_v2.get_projects` (GET `api/v2/components/projects`)
+- [x] `agentic_v2.search_jobs` (GET `api/v2/agentic/jobs`)
+
+- [x] List organizations (GET `api/v2/onboarding/organizations`, Community Build 26.12)
+- [x] Server-staged project import, GitHub and GitLab permission mapping, GitLab synchronization, governance, regulatory and security reports. [Edition coverage](documentation/edition-coverage.md)

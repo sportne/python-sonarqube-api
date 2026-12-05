@@ -29,7 +29,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.assign_issue("my-issue-key", "my-user")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/assign",
-                params={"issue": "my-issue-key", "assignee": "my-user"},
+                data={"issue": "my-issue-key", "assignee": "my-user"},
             )
 
     def test_add_comment_to_issue(self):
@@ -37,7 +37,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.add_comment_to_issue("my-issue-key", "my comment")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/add_comment",
-                params={"issue": "my-issue-key", "text": "my comment"},
+                data={"issue": "my-issue-key", "text": "my comment"},
             )
 
     def test_transition_issue(self):
@@ -45,7 +45,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.transition_issue("my-issue-key", "confirm")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/do_transition",
-                params={"issue": "my-issue-key", "transition": "confirm"},
+                data={"issue": "my-issue-key", "transition": "confirm"},
             )
 
     def test_bulk_change_issues(self):
@@ -55,7 +55,7 @@ class TestIssues(unittest.TestCase):
             )
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/bulk_change",
-                params={"issues": "my-issue-1,my-issue-2", "severity": "MAJOR"},
+                data={"issues": "my-issue-1,my-issue-2", "severity": "MAJOR"},
             )
 
     def test_get_issue_changelog(self):
@@ -71,7 +71,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.delete_comment("my-comment-key")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/delete_comment",
-                params={"comment": "my-comment-key"},
+                data={"comment": "my-comment-key"},
             )
 
     def test_edit_comment(self):
@@ -79,7 +79,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.edit_comment("my-comment-key", "new comment")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/edit_comment",
-                params={"comment": "my-comment-key", "text": "new comment"},
+                data={"comment": "my-comment-key", "text": "new comment"},
             )
 
     def test_set_issue_severity(self):
@@ -87,7 +87,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.set_issue_severity("my-issue-key", "CRITICAL")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/set_severity",
-                params={"issue": "my-issue-key", "severity": "CRITICAL"},
+                data={"issue": "my-issue-key", "severity": "CRITICAL"},
             )
 
     def test_set_issue_tags(self):
@@ -95,7 +95,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.set_issue_tags("my-issue-key", "tag1,tag2")
             mock_post.assert_called_once_with(
                 "http://localhost:9000/api/issues/set_tags",
-                params={"issue": "my-issue-key", "tags": "tag1,tag2"},
+                data={"issue": "my-issue-key", "tags": "tag1,tag2"},
             )
 
     def test_get_tags(self):
@@ -119,7 +119,7 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.get_anticipated_issue_transitions(issue="my-issue")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/issues/anticipated_transitions",
-                params={"issue": "my-issue"},
+                data={"issue": "my-issue"},
             )
 
     def test_get_issue_component_tags(self):
@@ -169,5 +169,5 @@ class TestIssues(unittest.TestCase):
             self.sonar.issues.reindex_issues(project="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/issues/reindex",
-                params={"project": "my-project"},
+                data={"project": "my-project"},
             )

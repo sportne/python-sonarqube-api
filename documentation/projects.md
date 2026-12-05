@@ -23,6 +23,15 @@ Create a project. Requires 'Create Projects' permission.
 - `name` (required): Project name.
 - `project` (required): Project key.
 - `visibility` (optional): `private` or `public`.
+- `mainBranch` sets the initial branch. The Python keyword is `main_branch`.
+- `newCodeDefinitionType` and `newCodeDefinitionValue` configure the new code period. Use `new_code_definition_type` and `new_code_definition_value` in Python.
+
+```python
+response = sonar.projects.create_project(
+    "billing", "Billing", main_branch="trunk", visibility="private"
+)
+response.raise_for_status()
+```
 
 ---
 

@@ -52,6 +52,7 @@ class TestSonarQubeAuthorizationsV2(unittest.TestCase):
         self.client._patch.assert_called_once_with(
             "api/v2/authorizations/groups/123",
             json={"name": "new-name"},
+            headers={"Content-Type": "application/merge-patch+json"},
         )
 
     def test_delete_group(self):

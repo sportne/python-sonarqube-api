@@ -72,7 +72,7 @@ class TestSonarQubeAlmIntegrations(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_integrations/import_github_project",
-                params={
+                data={
                     "almSetting": "my-github",
                     "organization": "my-org",
                     "repository": "my-repo",
@@ -86,7 +86,7 @@ class TestSonarQubeAlmIntegrations(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_integrations/set_pat",
-                params={
+                data={
                     "almSetting": "my-bbs",
                     "pat": "my-pat",
                     "username": "admin",
@@ -131,5 +131,5 @@ class TestSonarQubeAlmIntegrations(unittest.TestCase):
             self.sonar.alm_integrations.set_pat(almSetting="my-bb", pat="my-pat")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_integrations/set_pat",
-                params={"almSetting": "my-bb", "pat": "my-pat"},
+                data={"almSetting": "my-bb", "pat": "my-pat"},
             )

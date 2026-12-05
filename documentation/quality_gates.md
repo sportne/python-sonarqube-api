@@ -246,3 +246,7 @@ Update a condition attached to a quality gate. Requires 'Administer Quality Gate
 - `metric` (required): Metric key.
 - `error` (required): Error threshold.
 - `op` (optional): Operator.
+
+## Calling current servers
+
+Use `get_quality_gate_by_project(project="payments")`, `add_group_to_quality_gate(gateName="Release", groupName="Reviewers")`, or `add_user_to_quality_gate(gateName="Release", login="reviewer")`. The client also accepts earlier ID-based signatures.

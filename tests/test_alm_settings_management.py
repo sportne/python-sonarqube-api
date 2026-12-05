@@ -131,7 +131,8 @@ def test_management_request_contract(
     with patch.object(sonar.session, verb) as request:
         response = getattr(sonar.alm_settings, method)(**params)
         request.assert_called_once_with(
-            f"http://localhost:9000/api/alm_settings/{endpoint}", params=params
+            f"http://localhost:9000/api/alm_settings/{endpoint}",
+            **{"data" if verb == "post" else "params": params},
         )
         assert response is request.return_value
 
@@ -153,7 +154,8 @@ def test_omitted_optional_strings_preserve_existing_credentials(
     with patch.object(sonar.session, verb) as request:
         getattr(sonar.alm_settings, method)(**params)
         request.assert_called_once_with(
-            f"http://localhost:9000/api/alm_settings/{endpoint}", params=expected
+            f"http://localhost:9000/api/alm_settings/{endpoint}",
+            **{"data" if verb == "post" else "params": expected},
         )
 
 
@@ -169,7 +171,7 @@ def test_github_webhook_secret_can_be_cleared_without_replacing_other_credential
         )
         request.assert_called_once_with(
             "http://localhost:9000/api/alm_settings/update_github",
-            params={
+            data={
                 "key": "github",
                 "url": "https://api.github.com",
                 "appId": "123",

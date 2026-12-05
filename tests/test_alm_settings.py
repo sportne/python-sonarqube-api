@@ -14,7 +14,7 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             self.sonar.alm_settings.delete_binding(project="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/delete_binding",
-                params={"project": "my-project"},
+                data={"project": "my-project"},
             )
 
     def test_get_binding(self):
@@ -47,7 +47,7 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_azure_binding",
-                params={"almSetting": "my-azure", "project": "my-project"},
+                data={"almSetting": "my-azure", "project": "my-project"},
             )
 
     def test_set_bitbucket_binding(self):
@@ -57,7 +57,7 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_bitbucket_binding",
-                params={
+                data={
                     "almSetting": "my-bbs",
                     "project": "my-project",
                     "repository": "my-repo",
@@ -71,7 +71,7 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_github_binding",
-                params={
+                data={
                     "almSetting": "my-github",
                     "project": "my-project",
                     "repository": "my-repo",
@@ -85,7 +85,7 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_gitlab_binding",
-                params={"almSetting": "my-gitlab", "project": "my-project"},
+                data={"almSetting": "my-gitlab", "project": "my-project"},
             )
 
     def test_list_settings_no_project(self):
@@ -107,12 +107,12 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_azure_binding",
-                params={
+                data={
                     "almSetting": "my-azure",
                     "project": "my-project",
                     "projectName": "AzureProject",
                     "repositoryName": "AzureRepo",
-                    "monorepo": True,
+                    "monorepo": "true",
                 },
             )
 
@@ -127,12 +127,12 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_bitbucket_binding",
-                params={
+                data={
                     "almSetting": "my-bbs",
                     "project": "my-project",
                     "repository": "my-repo",
                     "slug": "my-slug",
-                    "monorepo": False,
+                    "monorepo": "false",
                 },
             )
 
@@ -146,11 +146,11 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_github_binding",
-                params={
+                data={
                     "almSetting": "my-github",
                     "project": "my-project",
                     "repository": "my-repo",
-                    "monorepo": True,
+                    "monorepo": "true",
                 },
             )
 
@@ -164,10 +164,10 @@ class TestSonarQubeAlmSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/alm_settings/set_gitlab_binding",
-                params={
+                data={
                     "almSetting": "my-gitlab",
                     "project": "my-project",
                     "repository": "my-repo",
-                    "monorepo": False,
+                    "monorepo": "false",
                 },
             )

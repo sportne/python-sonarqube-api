@@ -14,7 +14,7 @@ class TestSonarQubeUserTokens(unittest.TestCase):
             self.sonar.user_tokens.generate(name="my-token")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/user_tokens/generate",
-                params={"name": "my-token"},
+                data={"name": "my-token"},
             )
 
     def test_generate_with_options(self):
@@ -28,7 +28,7 @@ class TestSonarQubeUserTokens(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/user_tokens/generate",
-                params={
+                data={
                     "name": "my-token",
                     "login": "admin",
                     "type": "PROJECT_ANALYSIS_TOKEN",
@@ -42,7 +42,7 @@ class TestSonarQubeUserTokens(unittest.TestCase):
             self.sonar.user_tokens.revoke(name="my-token")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/user_tokens/revoke",
-                params={"name": "my-token"},
+                data={"name": "my-token"},
             )
 
     def test_revoke_with_login(self):
@@ -50,7 +50,7 @@ class TestSonarQubeUserTokens(unittest.TestCase):
             self.sonar.user_tokens.revoke(name="my-token", login="admin")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/user_tokens/revoke",
-                params={"name": "my-token", "login": "admin"},
+                data={"name": "my-token", "login": "admin"},
             )
 
     def test_search(self):

@@ -7,7 +7,9 @@ class SonarQubeUsersV2:
         Create a user.
         :param login: User login
         :param name: User name
-        :param kwargs: Additional parameters
+        :param kwargs: Local accounts require a password of at least 12 characters
+            with uppercase, lowercase, numeric, and special characters. Use
+            local=False for an externally authenticated user.
         """
         params = {"login": login, "name": name}
         params.update(kwargs)
@@ -34,7 +36,9 @@ class SonarQubeUsersV2:
         :param kwargs: Additional parameters
         """
         return self.client._patch(
-            f"api/v2/users-management/users/{user_id}", json=kwargs
+            f"api/v2/users-management/users/{user_id}",
+            json=kwargs,
+            headers={"Content-Type": "application/merge-patch+json"},
         )
 
     def deactivate_user(self, user_id, anonymize=None):

@@ -8,19 +8,24 @@ class SonarQubeRules:
         """
         return self.client._get("api/rules/app")
 
-    def create_rule(self, custom_key, name, markdown_description, **kwargs):
+    def create_rule(
+        self, custom_key, name, markdown_description, *, template_key=None, **kwargs
+    ):
         """
         Create a custom rule.
         :param custom_key: Rule key
         :param name: Rule name
         :param markdown_description: Rule description
+        :param template_key: Key of the rule template.
         :param kwargs: Additional parameters
         """
         params = {
-            "custom_key": custom_key,
+            "customKey": custom_key,
             "name": name,
-            "markdown_description": markdown_description,
+            "markdownDescription": markdown_description,
         }
+        if template_key is not None:
+            params["templateKey"] = template_key
         params.update(kwargs)
         return self.client._post("api/rules/create", params=params)
 

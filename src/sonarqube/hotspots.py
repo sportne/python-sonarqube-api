@@ -52,18 +52,22 @@ class SonarQubeHotspots:
         params = {"comment": comment, "text": text}
         return self.client._post("api/hotspots/edit_comment", params=params)
 
-    def list_hotspots(self, projectKey, p=None, ps=None):
+    def list_hotspots(
+        self, projectKey=None, p=None, ps=None, *, project=None, **filters
+    ):
         """
         List Security Hotpots.
-        :param projectKey: Project key
+        :param projectKey: Legacy Python spelling for project
+        :param project: Project key
         :param p: Page number
         :param ps: Page size
         """
-        params = {"projectKey": projectKey}
+        params = {"project": project if project is not None else projectKey}
         if p is not None and p != "":
             params["p"] = p
         if ps is not None and ps != "":
             params["ps"] = ps
+        params.update(filters)
         return self.client._get("api/hotspots/list", params=params)
 
     def pull_hotspots(self, branch, project):
@@ -75,13 +79,14 @@ class SonarQubeHotspots:
         params = {"branch": branch, "project": project}
         return self.client._get("api/hotspots/pull", params=params)
 
-    def search_hotspots(self, projectKey, **kwargs):
+    def search_hotspots(self, projectKey=None, *, project=None, **kwargs):
         """
         Search for Security Hotspots.
-        :param projectKey: Project key
+        :param projectKey: Legacy Python spelling for project
+        :param project: Project key
         :param kwargs: Additional parameters
         """
-        params = {"projectKey": projectKey}
+        params = {"project": project if project is not None else projectKey}
         params.update(kwargs)
         return self.client._get("api/hotspots/search", params=params)
 

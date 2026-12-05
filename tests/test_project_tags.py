@@ -24,5 +24,5 @@ class TestSonarQubeProjectTags(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_tags/set",
-                params={"project": "my-project", "tags": "tag1,tag2"},
+                data={"project": "my-project", "tags": "tag1,tag2"},
             )

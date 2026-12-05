@@ -16,7 +16,7 @@ class TestSonarQubeNotifications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/notifications/add",
-                params={"login": "my-user", "type": "my-type", "project": "my-project"},
+                data={"login": "my-user", "type": "my-type", "project": "my-project"},
             )
 
     def test_list_notifications(self):
@@ -34,7 +34,7 @@ class TestSonarQubeNotifications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/notifications/remove",
-                params={"login": "my-user", "type": "my-type", "project": "my-project"},
+                data={"login": "my-user", "type": "my-type", "project": "my-project"},
             )
 
 

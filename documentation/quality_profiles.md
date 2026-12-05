@@ -287,3 +287,7 @@ Show a quality profile.
 **Parameters**
 - `key` (required): Quality profile key.
 - `compareToSonarWay` (optional): Compare with Sonar way profile.
+
+## Calling current servers
+
+Identify a profile by language and name, for example `backup_quality_profile(language="py", qualityProfile="Team Python")`. The response contains XML.

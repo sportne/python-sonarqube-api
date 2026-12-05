@@ -1,3 +1,6 @@
+from ._params import web_params
+
+
 class SonarQubeProjectBadges:
     def __init__(self, client):
         self.client = client
@@ -13,25 +16,27 @@ class SonarQubeProjectBadges:
             params["branch"] = branch
         return self.client._get("api/project_badges/ai_code_assurance", params=params)
 
-    def get_project_badge_measure(self, project, metric, branch=None):
+    def get_project_badge_measure(self, project, metric, branch=None, *, token=None):
         """
         Generate badge for project's measure as an SVG.
         :param project: Project key
         :param metric: Metric key
         :param branch: Branch key
+        :param token: Token for the project badge.
         """
-        params = {"project": project, "metric": metric}
+        params = web_params(project=project, metric=metric, token=token)
         if branch:
             params["branch"] = branch
         return self.client._get("api/project_badges/measure", params=params)
 
-    def get_project_badge_quality_gate(self, project, branch=None):
+    def get_project_badge_quality_gate(self, project, branch=None, *, token=None):
         """
         Generate badge for project's quality gate as an SVG.
         :param project: Project key
         :param branch: Branch key
+        :param token: Token for the project badge.
         """
-        params = {"project": project}
+        params = web_params(project=project, token=token)
         if branch:
             params["branch"] = branch
         return self.client._get("api/project_badges/quality_gate", params=params)

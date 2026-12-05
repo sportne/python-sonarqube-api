@@ -16,7 +16,7 @@ class TestSonarQubeProjectLinks(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_links/create",
-                params={
+                data={
                     "projectId": "my-project-id",
                     "name": "my-link",
                     "url": "http://my-link.com",
@@ -28,7 +28,7 @@ class TestSonarQubeProjectLinks(unittest.TestCase):
             self.sonar.project_links.delete_project_link(id="my-link-id")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_links/delete",
-                params={"id": "my-link-id"},
+                data={"id": "my-link-id"},
             )
 
     def test_search_project_links(self):

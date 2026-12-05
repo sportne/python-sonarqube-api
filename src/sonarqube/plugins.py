@@ -30,11 +30,14 @@ class SonarQubePlugins:
         params = {"key": key}
         return self.client._post("api/plugins/install", params=params)
 
-    def get_installed_plugins(self):
+    def get_installed_plugins(self, *, fields=None):
         """
         Get the list of all the plugins installed.
+        :param fields: Additional response fields, separated by commas.
         """
-        return self.client._get("api/plugins/installed")
+        if fields is None:
+            return self.client._get("api/plugins/installed")
+        return self.client._get("api/plugins/installed", params={"f": fields})
 
     def get_pending_plugins(self):
         """

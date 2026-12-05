@@ -100,3 +100,18 @@ def test_openapi_operations_match_dynamic_wrapper_paths(tmp_path):
     rows = audit_api_coverage.compare_endpoints(local, upstream)
     assert rows[0]["status"] == "implemented"
     assert rows[1]["classification"] == "deprecated"
+
+
+def test_relative_openapi_paths_and_internal_flags():
+    endpoints = audit_api_coverage.extract_openapi_endpoints(
+        {
+            "servers": [{"url": "https://sonar.example/context/api/v2"}],
+            "paths": {
+                "/example/{id}": {"put": {"x-sonar-internal": "true"}, "get": {}}
+            },
+        }
+    )
+    assert [(row.endpoint, row.method, row.internal) for row in endpoints] == [
+        ("api/v2/example/{...}", "PUT", True),
+        ("api/v2/example/{...}", "GET", False),
+    ]
