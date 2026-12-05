@@ -16,7 +16,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/add_group",
-                params={"gateId": "my-gate", "groupId": "my-group"},
+                data={"gateId": "my-gate", "groupId": "my-group"},
             )
 
     def test_add_user_to_quality_gate(self):
@@ -26,7 +26,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/add_user",
-                params={"gateId": "my-gate", "userId": "my-user"},
+                data={"gateId": "my-gate", "userId": "my-user"},
             )
 
     def test_get_application_quality_gate_status(self):
@@ -46,7 +46,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/copy",
-                params={"sourceName": "my-gate", "name": "new-gate"},
+                data={"sourceName": "my-gate", "name": "new-gate"},
             )
 
     def test_create_quality_gate(self):
@@ -54,7 +54,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             self.sonar.quality_gates.create_quality_gate(name="my-gate")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/create",
-                params={"name": "my-gate"},
+                data={"name": "my-gate"},
             )
 
     def test_create_quality_gate_condition(self):
@@ -64,7 +64,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/create_condition",
-                params={
+                data={
                     "gateName": "my-gate",
                     "metric": "coverage",
                     "op": "LT",
@@ -77,7 +77,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             self.sonar.quality_gates.delete_quality_gate_condition(id="my-condition")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/delete_condition",
-                params={"id": "my-condition"},
+                data={"id": "my-condition"},
             )
 
     def test_deselect_project_from_quality_gate(self):
@@ -87,7 +87,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/deselect",
-                params={"projectKey": "my-project"},
+                data={"projectKey": "my-project"},
             )
 
     def test_destroy_quality_gate(self):
@@ -95,7 +95,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             self.sonar.quality_gates.destroy_quality_gate(name="my-gate")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/destroy",
-                params={"name": "my-gate"},
+                data={"name": "my-gate"},
             )
 
     def test_get_quality_gate_by_project(self):
@@ -132,7 +132,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/remove_group",
-                params={"gateId": "my-gate", "groupId": "my-group"},
+                data={"gateId": "my-gate", "groupId": "my-group"},
             )
 
     def test_remove_user_from_quality_gate(self):
@@ -142,7 +142,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/remove_user",
-                params={"gateId": "my-gate", "userId": "my-user"},
+                data={"gateId": "my-gate", "userId": "my-user"},
             )
 
     def test_rename_quality_gate(self):
@@ -152,7 +152,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/rename",
-                params={"id": "my-gate", "name": "new-gate"},
+                data={"currentName": "my-gate", "name": "new-gate"},
             )
 
     def test_search_quality_gates(self):
@@ -186,7 +186,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/select",
-                params={"projectKey": "my-project", "gateId": "my-gate"},
+                data={"projectKey": "my-project", "gateId": "my-gate"},
             )
 
     def test_set_quality_gate_ai_code_assurance(self):
@@ -196,7 +196,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/set_ai_code_assurance",
-                params={"gateId": "my-gate", "isAssured": True},
+                data={"gateId": "my-gate", "isAssured": "true"},
             )
 
     def test_set_default_quality_gate(self):
@@ -204,7 +204,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             self.sonar.quality_gates.set_default_quality_gate(name="my-gate")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/set_as_default",
-                params={"name": "my-gate"},
+                data={"name": "my-gate"},
             )
 
     def test_show_quality_gate(self):
@@ -222,7 +222,7 @@ class TestSonarQubeQualityGates(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualitygates/update_condition",
-                params={
+                data={
                     "id": "my-condition",
                     "metric": "coverage",
                     "op": "LT",

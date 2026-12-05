@@ -16,7 +16,7 @@ class TestSonarQubeProjectAnalyses(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_analyses/create_event",
-                params={"analysis": "my-analysis", "name": "my-event"},
+                data={"analysis": "my-analysis", "name": "my-event"},
             )
 
     def test_delete_project_analysis(self):
@@ -24,7 +24,7 @@ class TestSonarQubeProjectAnalyses(unittest.TestCase):
             self.sonar.project_analyses.delete_project_analysis(analysis="my-analysis")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_analyses/delete",
-                params={"analysis": "my-analysis"},
+                data={"analysis": "my-analysis"},
             )
 
     def test_delete_project_analysis_event(self):
@@ -32,7 +32,7 @@ class TestSonarQubeProjectAnalyses(unittest.TestCase):
             self.sonar.project_analyses.delete_project_analysis_event(event="my-event")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_analyses/delete_event",
-                params={"event": "my-event"},
+                data={"event": "my-event"},
             )
 
     def test_search_project_analyses(self):
@@ -52,7 +52,7 @@ class TestSonarQubeProjectAnalyses(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_analyses/update_event",
-                params={"event": "my-event", "name": "new-name"},
+                data={"event": "my-event", "name": "new-name"},
             )
 
 

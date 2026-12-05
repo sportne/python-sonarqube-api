@@ -7,7 +7,7 @@ PROJECT_KEY = "my-project-key"
 FILE_KEY = "my-project-key:src/my_file.py"  # Example for a Python file
 
 # A list of metrics to retrieve.
-# See https://next.sonarqube.com/sonarqube/web_api/api/metrics/search for a full list.
+# Consult api/metrics/search in the Web API reference on your server for metric keys.
 METRICS_TO_REQUEST = [
     "coverage",
     "bugs",

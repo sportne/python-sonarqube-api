@@ -11,8 +11,12 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['26.11.0.134175', '26.12.0.136340']
     env:
-      SONARQUBE_IMAGE: sonarqube:26.10.0.133078-community
+      SONARQUBE_IMAGE: sonarqube:${{ matrix.version }}-community
     steps:
       - uses: actions/checkout@v6.0.2
       - uses: actions/setup-python@v6
@@ -37,12 +41,16 @@ jobs:
       - name: Record endpoint coverage for review
         run: |
           curl -fsS -u admin:admin 'http://localhost:9000/api/webservices/list?include_internals=true' > webservices.json
-          python scripts/audit_api_coverage.py --metadata-file webservices.json --fail-on-public-missing > api-coverage.md
+          curl -fsS -u admin:admin 'http://localhost:9000/api/v2/api-docs' > openapi.json
+          python scripts/audit_api_coverage.py --metadata-file webservices.json --openapi-file openapi.json --fail-on-public-missing > api-coverage.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: api-coverage
-          path: api-coverage.md
+          name: api-coverage-${{ matrix.version }}
+          path: |
+            api-coverage.md
+            webservices.json
+            openapi.json
       - name: Stop the disposable server
         if: always()
         run: docker compose down --volumes

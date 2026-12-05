@@ -15,7 +15,7 @@ class TestSonarQubeWebhooks(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/webhooks/create",
-                params={
+                data={
                     "name": "my-webhook",
                     "url": "http://my-webhook-listener.com/sonar",
                 },
@@ -26,7 +26,7 @@ class TestSonarQubeWebhooks(unittest.TestCase):
             self.sonar.webhooks.delete_webhook(webhook="my-webhook-key")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/webhooks/delete",
-                params={"webhook": "my-webhook-key"},
+                data={"webhook": "my-webhook-key"},
             )
 
     def test_get_webhook_deliveries(self):
@@ -62,7 +62,7 @@ class TestSonarQubeWebhooks(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/webhooks/update",
-                params={
+                data={
                     "name": "new-name",
                     "url": "http://new-url.com/sonar",
                     "webhook": "my-webhook-key",

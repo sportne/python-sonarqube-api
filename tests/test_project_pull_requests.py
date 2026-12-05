@@ -16,7 +16,7 @@ class TestSonarQubeProjectPullRequests(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_pull_requests/delete",
-                params={"project": "my-project", "pullRequest": "my-pr"},
+                data={"project": "my-project", "pullRequest": "my-pr"},
             )
 
     def test_list_project_pull_requests(self):

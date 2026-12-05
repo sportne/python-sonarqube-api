@@ -73,7 +73,7 @@ class TestSources(unittest.TestCase):
 
         self.mock_session.get.assert_called_once_with(
             "http://localhost:9000/api/sources/scm",
-            params={"key": "my-key", "commits_by_line": False},
+            params={"key": "my-key", "commits_by_line": "false"},
         )
 
     def test_get_sources_show(self):

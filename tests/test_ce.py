@@ -37,7 +37,7 @@ class TestSonarQubeCE(unittest.TestCase):
         with patch.object(self.sonar.session, "post") as mock_post:
             self.sonar.ce.cancel_ce_task(id="12345")
             mock_post.assert_called_with(
-                "http://localhost:9000/api/ce/cancel", params={"id": "12345"}
+                "http://localhost:9000/api/ce/cancel", data={"id": "12345"}
             )
 
     def test_cancel_all_ce_tasks(self):
@@ -60,7 +60,7 @@ class TestSonarQubeCE(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/ce/dismiss_analysis_warning",
-                params={"project": "my-project", "warning": "my-warning"},
+                data={"project": "my-project", "warning": "my-warning"},
             )
 
     def test_get_ce_indexation_status(self):
@@ -89,7 +89,7 @@ class TestSonarQubeCE(unittest.TestCase):
         with patch.object(self.sonar.session, "post") as mock_post:
             self.sonar.ce.set_ce_worker_count(count=5)
             mock_post.assert_called_with(
-                "http://localhost:9000/api/ce/set_worker_count", params={"count": 5}
+                "http://localhost:9000/api/ce/set_worker_count", data={"count": 5}
             )
 
     def test_submit_scanner_report(self):
@@ -97,7 +97,7 @@ class TestSonarQubeCE(unittest.TestCase):
             self.sonar.ce.submit_scanner_report(projectKey="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/ce/submit",
-                params={"projectKey": "my-project"},
+                data={"projectKey": "my-project"},
             )
 
     def test_get_ce_task(self):

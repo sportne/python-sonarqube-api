@@ -31,7 +31,7 @@ class TestSonarQubePlugins(unittest.TestCase):
         with patch.object(self.sonar.session, "post") as mock_post:
             self.sonar.plugins.install_plugin(key="my-plugin")
             mock_post.assert_called_with(
-                "http://localhost:9000/api/plugins/install", params={"key": "my-plugin"}
+                "http://localhost:9000/api/plugins/install", data={"key": "my-plugin"}
             )
 
     def test_get_installed_plugins(self):
@@ -49,14 +49,14 @@ class TestSonarQubePlugins(unittest.TestCase):
             self.sonar.plugins.uninstall_plugin(key="my-plugin")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/plugins/uninstall",
-                params={"key": "my-plugin"},
+                data={"key": "my-plugin"},
             )
 
     def test_update_plugin(self):
         with patch.object(self.sonar.session, "post") as mock_post:
             self.sonar.plugins.update_plugin(key="my-plugin")
             mock_post.assert_called_with(
-                "http://localhost:9000/api/plugins/update", params={"key": "my-plugin"}
+                "http://localhost:9000/api/plugins/update", data={"key": "my-plugin"}
             )
 
     def test_get_plugin_updates(self):

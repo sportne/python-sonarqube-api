@@ -15,7 +15,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/add_application",
-                params={"application": "my-app", "portfolio": "my-portfolio"},
+                data={"application": "my-app", "portfolio": "my-portfolio"},
             )
 
     def test_add_application_branch(self):
@@ -25,7 +25,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/add_application_branch",
-                params={
+                data={
                     "application": "my-app",
                     "branch": "my-branch",
                     "key": "my-portfolio",
@@ -39,7 +39,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/add_portfolio",
-                params={"portfolio": "my-portfolio", "reference": "my-ref-portfolio"},
+                data={"portfolio": "my-portfolio", "reference": "my-ref-portfolio"},
             )
 
     def test_add_project_to_portfolio(self):
@@ -49,7 +49,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/add_project",
-                params={"key": "my-portfolio", "project": "my-project"},
+                data={"key": "my-portfolio", "project": "my-project"},
             )
 
     def test_add_project_branch(self):
@@ -59,7 +59,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/add_project_branch",
-                params={
+                data={
                     "branch": "my-branch",
                     "key": "my-portfolio",
                     "project": "my-project",
@@ -79,7 +79,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.create_portfolio(name="my-portfolio")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/create",
-                params={"name": "my-portfolio"},
+                data={"name": "my-portfolio"},
             )
 
     def test_delete_portfolio(self):
@@ -87,7 +87,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.delete_portfolio(key="my-portfolio")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/delete",
-                params={"key": "my-portfolio"},
+                data={"key": "my-portfolio"},
             )
 
     def test_list_portfolios(self):
@@ -102,7 +102,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/move",
-                params={"destination": "dest-portfolio", "key": "my-portfolio"},
+                data={"destination": "dest-portfolio", "key": "my-portfolio"},
             )
 
     def test_list_move_options(self):
@@ -142,7 +142,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.refresh_portfolio(key="my-portfolio")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/refresh",
-                params={"key": "my-portfolio"},
+                data={"key": "my-portfolio"},
             )
 
     def test_remove_application_from_portfolio(self):
@@ -152,7 +152,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/remove_application",
-                params={"application": "my-app", "portfolio": "my-portfolio"},
+                data={"application": "my-app", "portfolio": "my-portfolio"},
             )
 
     def test_remove_application_branch(self):
@@ -162,7 +162,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/remove_application_branch",
-                params={
+                data={
                     "application": "my-app",
                     "branch": "my-branch",
                     "key": "my-portfolio",
@@ -176,7 +176,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/remove_portfolio",
-                params={"portfolio": "my-portfolio", "reference": "my-ref-portfolio"},
+                data={"portfolio": "my-portfolio", "reference": "my-ref-portfolio"},
             )
 
     def test_remove_project_from_portfolio(self):
@@ -186,7 +186,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/remove_project",
-                params={"key": "my-portfolio", "project": "my-project"},
+                data={"key": "my-portfolio", "project": "my-project"},
             )
 
     def test_remove_project_branch(self):
@@ -196,7 +196,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/remove_project_branch",
-                params={
+                data={
                     "branch": "my-branch",
                     "key": "my-portfolio",
                     "project": "my-project",
@@ -216,7 +216,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.search_portfolios(onlyFavorites=False, p=0, ps=0)
             mock_get.assert_called_with(
                 "http://localhost:9000/api/views/search",
-                params={"onlyFavorites": False, "p": 0, "ps": 0},
+                params={"onlyFavorites": "false", "p": 0, "ps": 0},
             )
 
     def test_set_manual_mode(self):
@@ -224,7 +224,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.set_manual_mode(portfolio="my-portfolio")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/set_manual_mode",
-                params={"portfolio": "my-portfolio"},
+                data={"portfolio": "my-portfolio"},
             )
 
     def test_set_none_mode(self):
@@ -232,7 +232,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.set_none_mode(portfolio="my-portfolio")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/set_none_mode",
-                params={"portfolio": "my-portfolio"},
+                data={"portfolio": "my-portfolio"},
             )
 
     def test_set_regexp_mode(self):
@@ -242,7 +242,7 @@ class TestSonarQubeViews(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/set_regexp_mode",
-                params={"portfolio": "my-portfolio", "regexp": "my-regexp"},
+                data={"portfolio": "my-portfolio", "regexp": "my-regexp"},
             )
 
     def test_set_remaining_projects_mode(self):
@@ -250,7 +250,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.set_remaining_projects_mode(portfolio="my-portfolio")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/set_remaining_projects_mode",
-                params={"portfolio": "my-portfolio"},
+                data={"portfolio": "my-portfolio"},
             )
 
     def test_set_tags_mode(self):
@@ -258,7 +258,7 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.set_tags_mode(portfolio="my-portfolio", tags="my-tags")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/set_tags_mode",
-                params={"portfolio": "my-portfolio", "tags": "my-tags"},
+                data={"portfolio": "my-portfolio", "tags": "my-tags"},
             )
 
     def test_show_portfolio(self):
@@ -274,5 +274,5 @@ class TestSonarQubeViews(unittest.TestCase):
             self.sonar.views.update_portfolio(key="my-portfolio", name="new-name")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/views/update",
-                params={"key": "my-portfolio", "name": "new-name"},
+                data={"key": "my-portfolio", "name": "new-name"},
             )

@@ -14,7 +14,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.change_password(login="my-user", password="new-password")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/change_password",
-                params={"login": "my-user", "password": "new-password"},
+                data={"login": "my-user", "password": "new-password"},
             )
 
     def test_get_current_user(self):
@@ -27,7 +27,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.dismiss_notice(notice="my-notice")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/dismiss_notice",
-                params={"notice": "my-notice"},
+                data={"notice": "my-notice"},
             )
 
     def test_get_identity_providers(self):
@@ -42,7 +42,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.set_ai_tool_usage(project="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/set_ai_tool_usage",
-                params={"project": "my-project"},
+                data={"project": "my-project"},
             )
 
     def test_set_homepage(self):
@@ -50,7 +50,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.set_homepage(type="PROJECT", component="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/set_homepage",
-                params={"type": "PROJECT", "component": "my-project"},
+                data={"type": "PROJECT", "component": "my-project"},
             )
 
     def test_create_user(self):
@@ -60,7 +60,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/create",
-                params={
+                data={
                     "login": "myuser",
                     "name": "My User",
                     "password": "MyPassw0rd%!",
@@ -72,7 +72,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.deactivate_user(login="myuser")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/deactivate",
-                params={"login": "myuser"},
+                data={"login": "myuser"},
             )
 
     def test_get_user_groups(self):
@@ -96,7 +96,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.update_user(login="myuser", name="New Name")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/update",
-                params={"login": "myuser", "name": "New Name"},
+                data={"login": "myuser", "name": "New Name"},
             )
 
     def test_change_password_with_previous(self):
@@ -106,7 +106,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/change_password",
-                params={
+                data={
                     "login": "my-user",
                     "password": "new-pass",
                     "previousPassword": "old-pass",
@@ -118,7 +118,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.dismiss_notice()
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/dismiss_notice",
-                params={},
+                data={},
             )
 
     def test_set_homepage_with_branch(self):
@@ -128,7 +128,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/set_homepage",
-                params={
+                data={
                     "type": "PROJECT",
                     "branch": "main",
                     "component": "my-project",
@@ -147,13 +147,13 @@ class TestSonarQubeUsers(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/create",
-                params={
+                data={
                     "login": "myuser",
                     "name": "My User",
                     "password": "Pass123!",
                     "email": "user@test.com",
                     "scmAccounts": "github-user",
-                    "local": True,
+                    "local": "true",
                 },
             )
 
@@ -162,7 +162,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.create_user(login="myuser", name="My User")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/create",
-                params={"login": "myuser", "name": "My User"},
+                data={"login": "myuser", "name": "My User"},
             )
 
     def test_deactivate_user_with_anonymize(self):
@@ -170,7 +170,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             self.sonar.users.deactivate_user(login="myuser", anonymize=True)
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/deactivate",
-                params={"login": "myuser", "anonymize": True},
+                data={"login": "myuser", "anonymize": "true"},
             )
 
     def test_get_user_groups_all_params(self):
@@ -196,8 +196,8 @@ class TestSonarQubeUsers(unittest.TestCase):
                 "http://localhost:9000/api/users/search",
                 params={
                     "q": "admin",
-                    "deactivated": True,
-                    "managed": False,
+                    "deactivated": "true",
+                    "managed": "false",
                     "lastConnectedAfter": "2024-01-01",
                     "lastConnectedBefore": "2024-12-31",
                     "sonarLintLastConnectionDateFrom": "2024-06-01",
@@ -223,7 +223,7 @@ class TestSonarQubeUsers(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/users/update",
-                params={
+                data={
                     "login": "myuser",
                     "name": "New Name",
                     "email": "new@test.com",

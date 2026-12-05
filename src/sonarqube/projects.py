@@ -2,13 +2,36 @@ class SonarQubeProjects:
     def __init__(self, client):
         self.client = client
 
-    def search_projects(self, q):
+    def search_projects(self, q=None, **filters):
         """
         Search for projects.
         :param q: The query to search for.
         """
-        params = {"q": q}
+        params = dict(filters)
+        if q is not None:
+            params["q"] = q
         return self.client._get("api/projects/search", params=params)
+
+    def iter_projects(self, q=None, *, page_size=100, **filters):
+        """Yield projects page by page, raising HTTP errors during iteration.
+
+        :param q: Optional project name or key query.
+        :param page_size: Number of results requested per page.
+        :param filters: Additional search filters accepted by the server.
+        """
+        if page_size < 1:
+            raise ValueError("page_size must be positive")
+        page = 1
+        while True:
+            response = self.search_projects(q, p=page, ps=page_size, **filters)
+            response.raise_for_status()
+            payload = response.json()
+            projects = payload["components"]
+            yield from projects
+            paging = payload["paging"]
+            if not projects or page * paging["pageSize"] >= paging["total"]:
+                return
+            page += 1
 
     def create_project(self, project_key, name):
         """

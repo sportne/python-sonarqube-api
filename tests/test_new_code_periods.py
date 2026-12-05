@@ -24,7 +24,7 @@ class TestSonarQubeNewCodePeriods(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/new_code_periods/set",
-                params={
+                data={
                     "project": "my-project",
                     "type": "PREVIOUS_VERSION",
                     "value": "1.0",
@@ -44,7 +44,7 @@ class TestSonarQubeNewCodePeriods(unittest.TestCase):
             self.sonar.new_code_periods.unset_new_code_period(project="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/new_code_periods/unset",
-                params={"project": "my-project"},
+                data={"project": "my-project"},
             )
 
 

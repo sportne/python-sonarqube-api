@@ -16,7 +16,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/activate_rule",
-                params={"key": "my-profile", "rule": "my-rule"},
+                data={"key": "my-profile", "rule": "my-rule"},
             )
 
     def test_activate_rule_in_quality_profile_includes_false_reset(self):
@@ -26,7 +26,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/activate_rule",
-                params={"key": "my-profile", "rule": "my-rule", "reset": False},
+                data={"key": "my-profile", "rule": "my-rule", "reset": "false"},
             )
 
     def test_activate_rules_in_quality_profile(self):
@@ -36,7 +36,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/activate_rules",
-                params={"key": "my-profile", "tags": "security"},
+                data={"key": "my-profile", "tags": "security"},
             )
 
     def test_add_group_to_quality_profile(self):
@@ -46,7 +46,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/add_group",
-                params={"key": "my-profile", "groupName": "my-group"},
+                data={"key": "my-profile", "groupName": "my-group"},
             )
 
     def test_add_project_to_quality_profile(self):
@@ -56,7 +56,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/add_project",
-                params={"key": "my-profile", "project": "my-project"},
+                data={"key": "my-profile", "project": "my-project"},
             )
 
     def test_add_user_to_quality_profile(self):
@@ -66,7 +66,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/add_user",
-                params={"key": "my-profile", "userName": "my-user"},
+                data={"key": "my-profile", "userName": "my-user"},
             )
 
     def test_backup_quality_profile(self):
@@ -84,7 +84,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/change_parent",
-                params={"key": "my-profile", "parentKey": "parent-profile"},
+                data={"key": "my-profile", "parentKey": "parent-profile"},
             )
 
     def test_get_quality_profile_changelog(self):
@@ -112,7 +112,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/copy",
-                params={"fromKey": "profile1", "toName": "profile2"},
+                data={"fromKey": "profile1", "toName": "profile2"},
             )
 
     def test_create_quality_profile(self):
@@ -122,7 +122,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/create",
-                params={"name": "my-profile", "language": "java"},
+                data={"name": "my-profile", "language": "java"},
             )
 
     def test_deactivate_rule_from_quality_profile(self):
@@ -132,7 +132,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/deactivate_rule",
-                params={"key": "my-profile", "rule": "my-rule"},
+                data={"key": "my-profile", "rule": "my-rule"},
             )
 
     def test_deactivate_rules_from_quality_profile(self):
@@ -142,7 +142,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/deactivate_rules",
-                params={"key": "my-profile", "tags": "security"},
+                data={"key": "my-profile", "tags": "security"},
             )
 
     def test_delete_quality_profile(self):
@@ -150,7 +150,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             self.sonar.quality_profiles.delete_quality_profile(key="my-profile")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/delete",
-                params={"key": "my-profile"},
+                data={"key": "my-profile"},
             )
 
     def test_get_quality_profile_inheritance(self):
@@ -178,7 +178,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/remove_group",
-                params={"key": "my-profile", "groupName": "my-group"},
+                data={"key": "my-profile", "groupName": "my-group"},
             )
 
     def test_remove_project_from_quality_profile(self):
@@ -188,7 +188,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/remove_project",
-                params={"key": "my-profile", "project": "my-project"},
+                data={"key": "my-profile", "project": "my-project"},
             )
 
     def test_remove_user_from_quality_profile(self):
@@ -198,7 +198,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/remove_user",
-                params={"key": "my-profile", "userName": "my-user"},
+                data={"key": "my-profile", "userName": "my-user"},
             )
 
     def test_rename_quality_profile(self):
@@ -208,7 +208,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/rename",
-                params={"key": "my-profile", "name": "new-name"},
+                data={"key": "my-profile", "name": "new-name"},
             )
 
     def test_restore_quality_profile(self):
@@ -220,7 +220,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
                 mock_file.assert_called_with("my-backup.xml", "rb")
                 mock_post.assert_called_with(
                     "http://localhost:9000/api/qualityprofiles/restore",
-                    params={},
+                    data={},
                     files={"backup": mock_file.return_value},
                 )
 
@@ -255,7 +255,7 @@ class TestSonarQubeQualityProfiles(unittest.TestCase):
             self.sonar.quality_profiles.set_default_quality_profile(key="my-profile")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/qualityprofiles/set_default",
-                params={"key": "my-profile"},
+                data={"key": "my-profile"},
             )
 
     def test_show_quality_profile(self):

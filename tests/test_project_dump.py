@@ -14,7 +14,7 @@ class TestSonarQubeProjectDump(unittest.TestCase):
             self.sonar.project_dump.export_project_dump(project="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_dump/export",
-                params={"project": "my-project"},
+                data={"project": "my-project"},
             )
 
     def test_import_project_dump(self):
@@ -26,7 +26,7 @@ class TestSonarQubeProjectDump(unittest.TestCase):
                 mock_file.assert_called_with("my-dump.zip", "rb")
                 mock_post.assert_called_with(
                     "http://localhost:9000/api/project_dump/import",
-                    params={"project": "my-project"},
+                    data={"project": "my-project"},
                     files={"file": mock_file.return_value},
                 )
 

@@ -20,3 +20,7 @@ class SonarQubeWebServices:
         """
         params = {"action": action, "controller": controller}
         return self.client._get("api/webservices/response_example", params=params)
+
+    def openapi(self):
+        """Fetch the V2 OpenAPI document advertised by this server."""
+        return self.client._get("api/v2/api-docs")

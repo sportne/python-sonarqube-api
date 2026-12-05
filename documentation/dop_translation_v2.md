@@ -55,3 +55,7 @@ List all DevOps Platform Integration settings. Requires the 'Create Projects' pe
   }
 }
 ```
+
+- `dop_translation_v2.create_or_update_bound_project()` — Create or update a bound SonarQube project.
+
+For permission mapping and synchronization calls, see [edition coverage](edition-coverage.md).

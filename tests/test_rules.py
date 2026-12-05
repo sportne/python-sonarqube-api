@@ -23,7 +23,7 @@ class TestSonarQubeRules(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/rules/create",
-                params={
+                data={
                     "custom_key": "my-rule",
                     "name": "My Rule",
                     "markdown_description": "My rule description",
@@ -35,7 +35,7 @@ class TestSonarQubeRules(unittest.TestCase):
             self.sonar.rules.delete_rule(key="my-rule")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/rules/delete",
-                params={"key": "my-rule"},
+                data={"key": "my-rule"},
             )
 
     def test_list_rules(self):
@@ -83,5 +83,5 @@ class TestSonarQubeRules(unittest.TestCase):
             self.sonar.rules.update_rule(key="my-rule", name="new-name")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/rules/update",
-                params={"key": "my-rule", "name": "new-name"},
+                data={"key": "my-rule", "name": "new-name"},
             )

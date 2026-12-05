@@ -16,7 +16,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_group",
-                params={"groupName": "my-group", "permission": "scan"},
+                data={"groupName": "my-group", "permission": "scan"},
             )
 
     def test_add_group_permission_to_project(self):
@@ -29,7 +29,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_group",
-                params={
+                data={
                     "groupName": "my-group",
                     "permission": "scan",
                     "projectId": "my-project-id",
@@ -44,7 +44,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_group_to_template",
-                params={
+                data={
                     "templateName": "my-template",
                     "groupName": "my-group",
                     "permission": "scan",
@@ -58,7 +58,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_project_creator_to_template",
-                params={"templateName": "my-template", "permission": "scan"},
+                data={"templateName": "my-template", "permission": "scan"},
             )
 
     def test_add_user_permission(self):
@@ -68,7 +68,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_user",
-                params={"login": "my-user", "permission": "scan"},
+                data={"login": "my-user", "permission": "scan"},
             )
 
     def test_add_user_permission_to_project(self):
@@ -81,7 +81,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_user",
-                params={
+                data={
                     "login": "my-user",
                     "permission": "scan",
                     "projectId": "my-project-id",
@@ -96,7 +96,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/add_user_to_template",
-                params={
+                data={
                     "templateName": "my-template",
                     "login": "my-user",
                     "permission": "scan",
@@ -110,7 +110,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/apply_template",
-                params={"templateName": "my-template", "projectKey": "my-project"},
+                data={"templateName": "my-template", "projectKey": "my-project"},
             )
 
     def test_bulk_apply_permission_template(self):
@@ -120,7 +120,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/bulk_apply_template",
-                params={
+                data={
                     "templateName": "my-template",
                     "projects": "my-project-1,my-project-2",
                 },
@@ -133,7 +133,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/create_template",
-                params={"name": "my-template", "description": "my-description"},
+                data={"name": "my-template", "description": "my-description"},
             )
 
     def test_delete_permission_template(self):
@@ -143,7 +143,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/delete_template",
-                params={"templateName": "my-template"},
+                data={"templateName": "my-template"},
             )
 
     def test_get_permission_groups(self):
@@ -160,7 +160,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_group",
-                params={"groupName": "my-group", "permission": "scan"},
+                data={"groupName": "my-group", "permission": "scan"},
             )
 
     def test_remove_group_permission_from_project(self):
@@ -173,7 +173,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_group",
-                params={
+                data={
                     "groupName": "my-group",
                     "permission": "scan",
                     "projectId": "my-project-id",
@@ -188,7 +188,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_group_from_template",
-                params={
+                data={
                     "templateName": "my-template",
                     "groupName": "my-group",
                     "permission": "scan",
@@ -202,7 +202,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_project_creator_from_template",
-                params={"templateName": "my-template", "permission": "scan"},
+                data={"templateName": "my-template", "permission": "scan"},
             )
 
     def test_remove_user_permission(self):
@@ -212,7 +212,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_user",
-                params={"login": "my-user", "permission": "scan"},
+                data={"login": "my-user", "permission": "scan"},
             )
 
     def test_remove_user_permission_from_project(self):
@@ -225,7 +225,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_user",
-                params={
+                data={
                     "login": "my-user",
                     "permission": "scan",
                     "projectId": "my-project-id",
@@ -240,7 +240,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/remove_user_from_template",
-                params={
+                data={
                     "templateName": "my-template",
                     "login": "my-user",
                     "permission": "scan",
@@ -262,7 +262,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/set_default_template",
-                params={"templateName": "my-template"},
+                data={"templateName": "my-template"},
             )
 
     def test_get_permission_template_groups(self):
@@ -292,7 +292,7 @@ class TestSonarQubePermissions(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/permissions/update_template",
-                params={"id": "my-template-id", "name": "new-name"},
+                data={"id": "my-template-id", "name": "new-name"},
             )
 
     def test_get_permission_users(self):

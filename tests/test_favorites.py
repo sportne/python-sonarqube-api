@@ -14,7 +14,7 @@ class TestSonarQubeFavorites(unittest.TestCase):
             self.sonar.favorites.add_favorite(component="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/favorites/add",
-                params={"component": "my-project"},
+                data={"component": "my-project"},
             )
 
     def test_remove_favorite(self):
@@ -22,7 +22,7 @@ class TestSonarQubeFavorites(unittest.TestCase):
             self.sonar.favorites.remove_favorite(component="my-project")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/favorites/remove",
-                params={"component": "my-project"},
+                data={"component": "my-project"},
             )
 
     def test_search_favorites(self):

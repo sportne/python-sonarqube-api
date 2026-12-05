@@ -16,7 +16,7 @@ class TestSonarQubeProjectBranches(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_branches/delete",
-                params={"project": "my-project", "branch": "my-branch"},
+                data={"project": "my-project", "branch": "my-branch"},
             )
 
     def test_get_project_branch_ai_code_assurance(self):
@@ -54,7 +54,7 @@ class TestSonarQubeProjectBranches(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_branches/rename",
-                params={"project": "my-project", "name": "new-name"},
+                data={"project": "my-project", "name": "new-name"},
             )
 
     def test_set_project_branch_automatic_deletion_protection(self):
@@ -64,10 +64,10 @@ class TestSonarQubeProjectBranches(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_branches/set_automatic_deletion_protection",
-                params={
+                data={
                     "project": "my-project",
                     "branch": "my-branch",
-                    "isProtected": True,
+                    "value": "true",
                 },
             )
 
@@ -78,5 +78,5 @@ class TestSonarQubeProjectBranches(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/project_branches/set_main",
-                params={"project": "my-project", "branch": "new-main"},
+                data={"project": "my-project", "branch": "new-main"},
             )

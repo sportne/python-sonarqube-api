@@ -16,7 +16,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/add_project",
-                params={"application": "my-app", "project": "my-project"},
+                data={"application": "my-app", "project": "my-project"},
             )
 
     def test_create_application(self):
@@ -29,7 +29,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/create",
-                params={
+                data={
                     "name": "my-app",
                     "key": "my-app-key",
                     "visibility": "public",
@@ -47,7 +47,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/create_branch",
-                params={
+                data={
                     "application": "my-app",
                     "branch": "feature/new-branch",
                     "project": "my-project",
@@ -60,7 +60,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             self.sonar.applications.delete_application(application="my-app")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/delete",
-                params={"application": "my-app"},
+                data={"application": "my-app"},
             )
 
     def test_delete_branch_in_application(self):
@@ -70,7 +70,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/delete_branch",
-                params={"application": "my-app", "branch": "feature/new-branch"},
+                data={"application": "my-app", "branch": "feature/new-branch"},
             )
 
     def test_refresh_applications(self):
@@ -78,7 +78,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             self.sonar.applications.refresh_applications(key="my-app")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/refresh",
-                params={"key": "my-app"},
+                data={"key": "my-app"},
             )
 
     def test_remove_project_from_application(self):
@@ -88,7 +88,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/remove_project",
-                params={"application": "my-app", "project": "my-project"},
+                data={"application": "my-app", "project": "my-project"},
             )
 
     def test_search_application_projects(self):
@@ -108,7 +108,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/set_tags",
-                params={"application": "my-app", "tags": "tag1,tag2"},
+                data={"application": "my-app", "tags": "tag1,tag2"},
             )
 
     def test_show_application(self):
@@ -138,7 +138,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/update",
-                params={
+                data={
                     "application": "my-app",
                     "name": "new-name",
                     "description": "new-desc",
@@ -152,7 +152,7 @@ class TestSonarQubeApplications(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/applications/update_branch",
-                params={"application": "my-app", "branch": "main", "name": "new-main"},
+                data={"application": "my-app", "branch": "main", "name": "new-main"},
             )
 
 

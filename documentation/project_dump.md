@@ -1,33 +1,5 @@
-[Back to Index](index.md)
+# Project Move
 
-# Project Dump
+Use `client.project_dump.export_project_dump(key="payments")` on the source server and inspect `get_project_dump_status(key="payments")` to follow progress. An administrator transfers the resulting ZIP to the target server's `data/governance/project_dumps/import/` directory and provisions the same project key there. Then call `client.project_dump.import_project_dump(key="payments")` on the target. Import requires Enterprise Edition or above. Each method returns a Requests response.
 
-### `POST api/project_dump/export`
-*since 1.0*
-
-Triggers project dump so that the project can be imported to another SonarQube server. Requires the 'Administer' permission.
-
-**Parameters**
-- `project` (required): Project key.
-- `branch` (optional): Branch key.
-- `pullRequest` (optional): Pull Request key.
-
----
-
-### `POST api/project_dump/import`
-*since 1.0*
-
-Triggers the import of a project dump. Permission 'Administer' is required. This feature is provided by the Governance plugin.
-
-**Parameters**
-- `dump` (required): The dump file.
-
----
-
-### `GET api/project_dump/status`
-*internal since 1.0*
-
-Provide the import and export status of a project. Permission 'Administer' is required.
-
-**Parameters**
-- `id` or `key` (required): Project id or key.
+The `file=` argument remains available for installations with a legacy multipart import contract. Consult the target endpoint documentation before using that mode. [SonarSource Project Move guide](https://docs.sonarsource.com/sonarqube-server/project-administration/project-move)

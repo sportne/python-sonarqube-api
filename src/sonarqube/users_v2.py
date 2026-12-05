@@ -34,7 +34,9 @@ class SonarQubeUsersV2:
         :param kwargs: Additional parameters
         """
         return self.client._patch(
-            f"api/v2/users-management/users/{user_id}", json=kwargs
+            f"api/v2/users-management/users/{user_id}",
+            json=kwargs,
+            headers={"Content-Type": "application/merge-patch+json"},
         )
 
     def deactivate_user(self, user_id, anonymize=None):

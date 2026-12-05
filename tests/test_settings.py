@@ -30,7 +30,7 @@ class TestSonarQubeSettings(unittest.TestCase):
             self.sonar.settings.reset(keys="sonar.core.serverBaseURL")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/settings/reset",
-                params={"keys": "sonar.core.serverBaseURL"},
+                data={"keys": "sonar.core.serverBaseURL"},
             )
 
     def test_set(self):
@@ -41,7 +41,7 @@ class TestSonarQubeSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/settings/set",
-                params={
+                data={
                     "key": "sonar.core.serverBaseURL",
                     "value": "http://my-server.com",
                 },
@@ -65,7 +65,7 @@ class TestSonarQubeSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/settings/reset",
-                params={
+                data={
                     "keys": "sonar.key",
                     "component": "my-project",
                     "branch": "main",
@@ -81,7 +81,7 @@ class TestSonarQubeSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/settings/set",
-                params={
+                data={
                     "key": "sonar.links.homepage",
                     "values": ["http://example.com"],
                 },
@@ -95,7 +95,7 @@ class TestSonarQubeSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/settings/set",
-                params={
+                data={
                     "key": "sonar.issue.enforce",
                     "fieldValues": '{"ruleKey":"squid:S001"}',
                 },
@@ -108,7 +108,7 @@ class TestSonarQubeSettings(unittest.TestCase):
             )
             mock_post.assert_called_with(
                 "http://localhost:9000/api/settings/set",
-                params={
+                data={
                     "key": "sonar.key",
                     "value": "val",
                     "component": "my-project",

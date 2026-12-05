@@ -44,7 +44,7 @@ class TestSonarQubeSystem(unittest.TestCase):
             self.sonar.system.change_log_level(level="INFO")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/system/change_log_level",
-                params={"level": "INFO"},
+                data={"level": "INFO"},
             )
 
     def test_get_system_liveness(self):

@@ -65,7 +65,9 @@ class SonarQubeAuthorizationsV2:
         :param kwargs: Additional parameters
         """
         return self.client._patch(
-            f"api/v2/authorizations/groups/{group_id}", json=kwargs
+            f"api/v2/authorizations/groups/{group_id}",
+            json=kwargs,
+            headers={"Content-Type": "application/merge-patch+json"},
         )
 
     def delete_group(self, group_id):

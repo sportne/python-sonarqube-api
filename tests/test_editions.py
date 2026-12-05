@@ -28,7 +28,7 @@ class TestSonarQubeEditions(unittest.TestCase):
             self.sonar.editions.set_license(license="my-license-key")
             mock_post.assert_called_with(
                 "http://localhost:9000/api/editions/set_license",
-                params={"license": "my-license-key"},
+                data={"license": "my-license-key"},
             )
 
     def test_show_license(self):

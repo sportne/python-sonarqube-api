@@ -58,3 +58,11 @@ This documentation provides a markdown representation of the SonarQube Web API.
 - [SCA V2](sca_v2.md)
 - [System V2](system_v2.md)
 - [Users V2](users_v2.md)
+- [Marketplace V2](marketplace_v2.md)
+- [Onboarding V2](onboarding_v2.md)
+- [History V2](history_v2.md)
+- [Dashboards V2](dashboards_v2.md)
+- [Components V2](components_v2.md)
+- [Agentic V2](agentic_v2.md)
+
+- [Edition coverage and commercial APIs](edition-coverage.md)

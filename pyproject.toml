@@ -3,18 +3,22 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "python-sonarqube-api"
+name = "sportne-sonarqube"
 version = "0.0.1"
 description = "A Python wrapper for the Sonarqube Web API."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-  { name = "Example Author", email = "author@example.com" }
+  { name = "sportne" }
 ]
 dependencies = [
   "requests>=2.32.5,<3",
 ]
+
+[project.urls]
+Repository = "https://github.com/sportne/python-sonarqube-api"
+Documentation = "https://github.com/sportne/python-sonarqube-api/tree/main/documentation"
 
 [project.optional-dependencies]
 dev = [
