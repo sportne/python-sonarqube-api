@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sportne-sonarqube"
 version = "0.0.1"
-description = "A Python wrapper for the Sonarqube Web API."
+description = "A Python wrapper for the SonarQube Web API."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   { name = "sportne" }
 ]
