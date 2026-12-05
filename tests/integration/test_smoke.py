@@ -11,7 +11,8 @@ from sonarqube import SonarQubeClient
 @pytest.fixture
 def smoke_client():
     return SonarQubeClient(
-        os.environ.get("SONARQUBE_HOST", "http://localhost:9000"),
+        os.environ.get("SONARQUBE_TEST_HOST")
+        or os.environ.get("SONARQUBE_HOST", "http://localhost:9000"),
         user=os.environ.get("SONARQUBE_USER", "admin"),
         password=os.environ.get("SONARQUBE_PASSWORD", "admin"),
     )

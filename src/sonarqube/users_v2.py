@@ -7,7 +7,9 @@ class SonarQubeUsersV2:
         Create a user.
         :param login: User login
         :param name: User name
-        :param kwargs: Additional parameters
+        :param kwargs: Local accounts require a password of at least 12 characters
+            with uppercase, lowercase, numeric, and special characters. Use
+            local=False for an externally authenticated user.
         """
         params = {"login": login, "name": name}
         params.update(kwargs)

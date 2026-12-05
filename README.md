@@ -114,13 +114,13 @@ To run tests with coverage reporting (minimum 80% threshold):
 make coverage
 ```
 
-To run integration tests (requires Docker and a running SonarQube instance):
+Run the scanner-backed integration suite with Docker Compose.
 
 ```bash
 make test-integration
 ```
 
-> **Note:** The integration test suite automatically handles SonarQube setup, project analysis, and code coverage reporting using Docker.
+The integration suite creates test projects and changes server settings. It starts a disposable Docker Compose server by default. To use an existing disposable server, set `SONARQUBE_TEST_HOST` to its URL. Set `SONARQUBE_TEST_SCANNER` to a local SonarScanner CLI executable to run the analysis without Docker.
 
 #### API Coverage Audit
 
@@ -145,13 +145,12 @@ for an offline V2-only audit. The audit checks paths and HTTP methods; request
 parameters, response contracts, and edition-specific behavior still require
 integration checks. A passing unit suite is not a full API compatibility claim.
 
-The `Server compatibility` workflow runs authentication and DevOps settings
-lifecycle smoke checks against the pinned Community images, retains an endpoint
-coverage report, and fails on missing public, non-deprecated endpoints in its
-Web API metadata. See [edition coverage](documentation/edition-coverage.md) for evidence and scope. Settings management is documented in
-[`documentation/alm_settings.md`](documentation/alm_settings.md). This does not
-claim verification of licensed SonarQube Server features. The full scanner-backed
-integration suite remains available through `make test-integration`.
+The `Server compatibility` workflow runs the scanner-backed integration suite against
+each pinned Community Build. It publishes the server catalogs and coverage report,
+and fails if a public, non-deprecated operation lacks a wrapper. See
+[coverage by edition](documentation/edition-coverage.md) for the verified versions
+and commercial contracts. See [DevOps settings](documentation/alm_settings.md)
+for provider-specific examples.
 
 ## API Documentation
 

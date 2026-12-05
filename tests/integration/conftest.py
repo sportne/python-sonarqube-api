@@ -1,113 +1,113 @@
+"""Scanner-backed tests against a disposable Community Build server."""
+
+import os
 import subprocess
+import sys
 import time
+import uuid
+from contextlib import ExitStack
+from pathlib import Path
 
 import pytest
 import requests
 
+from sonarqube import SonarQube
+
 
 @pytest.fixture(scope="session")
-def sonarqube_server():
-    # Start Sonarqube
-    subprocess.run(["docker", "compose", "up", "-d"], check=True)
-
-    base_url = "http://localhost:9000"
-
-    # Wait for Sonarqube to be ready
-    max_retries = 60
-    for _ in range(max_retries):
-        try:
-            response = requests.get(f"{base_url}/api/system/status", timeout=5)
-            if response.status_code == 200:
-                print(f"Sonarqube status: {response.json().get('status')}")
-                status = response.json().get("status")
-                if status == "UP":
-                    break
-        except requests.exceptions.ConnectionError:
-            print("Sonarqube not reachable yet...")
-        except requests.exceptions.ReadTimeout:
-            print("Sonarqube timed out...")
-        time.sleep(5)
-    else:
-        subprocess.run(["docker", "compose", "down"], check=True)
-        pytest.fail("Sonarqube failed to start")
-
-    # Generate coverage report
-    print("Generating coverage report...")
-    subprocess.run(
-        [
-            ".venv/bin/pytest",
-            "--cov=src/sonarqube",
-            "--cov-report=xml",
-            "--ignore=tests/integration",
-        ],
-        check=True,
-    )
-
-    # Generate a token for analysis
-    print("Generating analysis token...")
-    from sonarqube import SonarQube
-
-    temp_client = SonarQube(base_url, user="admin", password="admin")
-    token_name = f"integration-test-token-{int(time.time())}"
-    token_response = temp_client.user_tokens.generate(name=token_name)
-    if token_response.status_code != 200:
-        pytest.fail(f"Failed to generate analysis token: {token_response.text}")
-    auth_token = token_response.json()["token"]
-
-    # Run analysis of the current project
-    print("Running SonarQube analysis...")
-    project_key = "python-sonarqube-api-test"
-    subprocess.run(
-        [
-            "docker",
-            "run",
-            "--rm",
-            "--net=host",
-            "-v",
-            f"{subprocess.check_output(['pwd']).decode().strip()}:/usr/src",
-            "sonarsource/sonar-scanner-cli",
-            "-Dsonar.projectKey=" + project_key,
-            "-Dsonar.sources=src/sonarqube",
-            "-Dsonar.python.coverage.reportPaths=coverage.xml",
-            "-Dsonar.host.url=" + base_url,
-            "-Dsonar.token=" + auth_token,
-        ],
-        check=True,
-    )
-
-    # Wait for background task to finish
-    print("Waiting for SonarQube background tasks to complete...")
-    max_retries = 30
-    for _ in range(max_retries):
-        ce_response = temp_client.ce.get_ce_component(component=project_key)
-        if ce_response.status_code == 200:
-            queue = ce_response.json().get("queue", [])
-            if not queue:
-                break
-        time.sleep(2)
-    else:
-        print("Warning: SonarQube background tasks timed out.")
-
-    yield base_url
-
-    # Teardown analysis data if needed, or just the token
-    try:
-        temp_client.user_tokens.revoke(name=token_name)
-    except Exception:
-        pass
-
-    # Teardown
-    subprocess.run(["docker", "compose", "down"], check=True)
-
-
-@pytest.fixture
 def api_auth():
-    return ("admin", "admin")
+    return (
+        os.environ.get("SONARQUBE_USER", "admin"),
+        os.environ.get("SONARQUBE_PASSWORD", "admin"),
+    )
+
+
+@pytest.fixture(scope="session")
+def sonarqube_server(api_auth):
+    external = os.environ.get("SONARQUBE_TEST_HOST")
+    base_url = (external or "http://localhost:9000").rstrip("/")
+    with ExitStack() as cleanup:
+        if not external:
+            subprocess.run(["docker", "compose", "up", "-d"], check=True)
+            cleanup.callback(subprocess.run, ["docker", "compose", "down"], check=True)
+        client = cleanup.enter_context(
+            SonarQube(base_url, user=api_auth[0], password=api_auth[1], timeout=10)
+        )
+        for _ in range(60):
+            try:
+                status = client.request("GET", "api/system/status")
+                if status.ok and status.json().get("status") == "UP":
+                    break
+            except (requests.ConnectionError, requests.Timeout):
+                pass
+            time.sleep(5)
+        else:
+            pytest.fail("Community Build failed to start")
+
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "--cov=src/sonarqube",
+                "--cov-report=xml",
+                "--ignore=tests/integration",
+            ],
+            check=True,
+        )
+        name = "integration-" + uuid.uuid4().hex
+        response = client.user_tokens.generate(name=name)
+        response.raise_for_status()
+        cleanup.callback(client.user_tokens.revoke, name=name)
+        environment = {**os.environ, "SONAR_TOKEN": response.json()["token"]}
+        scanner = os.environ.get("SONARQUBE_TEST_SCANNER")
+        command = (
+            [scanner]
+            if scanner
+            else [
+                "docker",
+                "run",
+                "--rm",
+                "--net=host",
+                "--env",
+                "SONAR_TOKEN",
+                "-v",
+                f"{Path.cwd()}:/usr/src",
+                "sonarsource/sonar-scanner-cli",
+            ]
+        )
+        subprocess.run(
+            [
+                *command,
+                "-Dsonar.projectKey=python-sonarqube-api-test",
+                "-Dsonar.sources=src/sonarqube",
+                "-Dsonar.python.coverage.reportPaths=coverage.xml",
+                "-Dsonar.host.url=" + base_url,
+            ],
+            env=environment,
+            check=True,
+        )
+        report = Path(".scannerwork/report-task.txt").read_text()
+        task_id = dict(
+            line.split("=", 1) for line in report.splitlines() if "=" in line
+        )["ceTaskId"]
+        for _ in range(90):
+            task = client.request("GET", "api/ce/task", params={"id": task_id})
+            task.raise_for_status()
+            state = task.json()["task"]["status"]
+            if state == "SUCCESS":
+                break
+            if state not in {"PENDING", "IN_PROGRESS"}:
+                pytest.fail(f"Analysis task {task_id} ended with {state}")
+            time.sleep(2)
+        else:
+            pytest.fail(f"Analysis task {task_id} timed out")
+        yield base_url
 
 
 @pytest.fixture
 def sonarqube_client(sonarqube_server, api_auth):
-    from sonarqube import SonarQube
-
-    username, password = api_auth
-    return SonarQube(sonarqube_server, user=username, password=password)
+    with SonarQube(
+        sonarqube_server, user=api_auth[0], password=api_auth[1], timeout=30
+    ) as client:
+        yield client
